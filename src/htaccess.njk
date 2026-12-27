@@ -24,6 +24,18 @@ AddDefaultCharset UTF-8
   </IfModule>
 </Files>
 
+# Security headers.  "always" also puts them on error pages.
+<IfModule mod_headers.c>
+  # Browsers must trust the file type we send, not guess it from the contents
+  Header always set X-Content-Type-Options "nosniff"
+
+  # HSTS: browsers that have visited go straight to https:// next time.
+  # They also refuse the site if the certificate breaks, for as long as
+  # max-age says, so it is phased in: 300 = 5 minutes (added 2026-12-27).
+  # When that has worked for a day, change it to 31536000 = 1 year.
+  Header always set Strict-Transport-Security "max-age=300"
+</IfModule>
+
 # Block TRACE and TRACK methods
 <IfModule mod_rewrite.c>
   RewriteEngine On
