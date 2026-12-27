@@ -56,6 +56,14 @@
 /*--------------------------------------------------------------
 1.0		Body
 --------------------------------------------------------------*/
+/* Colours for the scrollbar and selected text (used by scrollbar.css) */
+:root {
+	--scroll-track: #e7e2d2;
+	--scroll-thumb: #a38c42;
+	--scroll-hover: #c77e0c;
+	--select: #c77e0c4d;
+}
+
 body {
 	overflow-x: hidden;
 	line-height: 1.5em;
@@ -1397,6 +1405,9 @@ div.developer {
 x.x		404 Bluescreen of Death
 --------------------------------------------------------------*/
 body.error404 {
+	--scroll-track: #010080;
+	--scroll-thumb: #acaeac;
+	--scroll-hover: #fff;
 	color: #fff;
 	background: #010080;
 	margin: 0 !important;
@@ -1545,6 +1556,12 @@ Responsive video
 /*--------------------------------------------------------------
 High Contrast
 --------------------------------------------------------------*/
+html.high-contrast {
+	--scroll-track: #09002e;
+	--scroll-thumb: #c25b00;
+	--scroll-hover: #ff7800;
+	--select: #ff78004d;
+}
 html.high-contrast * {
 	color: #ff7800 !important;
 	background: #09002e !important;

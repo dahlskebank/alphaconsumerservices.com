@@ -4,8 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} &#8211; {{ site.title }}</title>
-<link rel="stylesheet" href="/assets/css/bootstrap-alpha.css" />
-<link rel="stylesheet" href="/assets/css/dahlskebank.css" />
+<link rel="stylesheet" href="/assets/css/bootstrap-alpha.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/dahlskebank.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/scrollbar.css?v={{ cacheBust }}" />
 </head>
 <body class="error404 layout-default">
 {{ content | safe }}
