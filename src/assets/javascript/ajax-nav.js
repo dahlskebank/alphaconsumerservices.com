@@ -5,6 +5,11 @@
 
 	var origin = window.location.origin;
 
+	// The page now shown in #main (path and query, without any #hash)
+	var shownPage = window.location.pathname + window.location.search;
+	// Counts page loads, so a slow one can tell that it is no longer wanted
+	var latestRequest = 0;
+
 	function isSamePage(link) {
 		return (
 			link.origin === origin &&
@@ -40,12 +45,15 @@
 	function navigateTo(url, push) {
 		var $main = $("#main");
 		if (!$main.length) return;
+		var request = ++latestRequest;
 
 		fetch(url, { credentials: "same-origin" })
 			.then(function (res) {
 				return res.text();
 			})
 			.then(function (html) {
+				// The visitor has already moved on to another page
+				if (request !== latestRequest) return;
 				var doc = new DOMParser().parseFromString(html, "text/html");
 				var newMain = doc.getElementById("main");
 				if (!newMain) {
@@ -62,14 +70,16 @@
 				}
 				$main.html(newMain.innerHTML);
 				document.title = doc.title;
-				var pathname = new URL(url).pathname;
+				var target = new URL(url);
 				if (push) history.pushState({ url: url }, doc.title, url);
-				updateActiveNav(pathname);
+				shownPage = target.pathname + target.search;
+				updateActiveNav(target.pathname);
 				var scrollTarget = $page.length ? $page.offset().top : 0;
 				$("html, body").animate({ scrollTop: scrollTarget }, 800);
 				if (typeof window.reinitPhotoSwipe === "function") window.reinitPhotoSwipe();
 			})
 			.catch(function () {
+				if (request !== latestRequest) return;
 				window.location.href = url;
 			});
 	}
@@ -98,6 +108,13 @@
 	// Back/Forward button
 	window.addEventListener("popstate", function (e) {
 		closeMenu();
+		// popstate also fires when only the #hash changes ("Skip to main
+		// content").  That page is already on screen, so don't load it again —
+		// just drop any load still on its way, and let the browser scroll.
+		if (window.location.pathname + window.location.search === shownPage) {
+			latestRequest++;
+			return;
+		}
 		navigateTo(e.state ? e.state.url : window.location.href, false);
 	});
 
