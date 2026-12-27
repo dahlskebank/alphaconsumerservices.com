@@ -81,6 +81,38 @@ jQuery(document).ready(function ($) {
       recalc: false,
       disableScrolling: false
     });
+
+    // The plugin's `autohide` listens at document, but on some mobile
+    // browsers the click from a tap on plain page content doesn't reach
+    // document reliably.  Add an explicit tappable backdrop while the
+    // menu is open — its own click handler closes the menu directly.
+    // Backdrop fades opacity 0 ↔ 1 over 0.35s to match the menu slide.
+    $('#offcanvas-left')
+      .on('show.bs.offcanvas', function () {
+        var $bd = $('<div class="offcanvas-backdrop"></div>')
+          .appendTo('body')
+          .on('click', function () {
+            $('#offcanvas-left').offcanvas('hide');
+          });
+        // Force reflow before adding the .in class so the browser
+        // animates the opacity change instead of jumping to the end state.
+        $bd[0].offsetHeight;
+        $bd.addClass('in');
+      })
+      .on('hide.bs.offcanvas', function () {
+        var $bd = $('.offcanvas-backdrop');
+        $bd.removeClass('in');
+        // Remove on transition end; fall back to timeout in case the
+        // transitionend event doesn't fire (e.g. element already detached).
+        var removed = false;
+        var done = function () {
+          if (removed) return;
+          removed = true;
+          $bd.remove();
+        };
+        $bd.one('webkitTransitionEnd transitionend', done);
+        setTimeout(done, 400);
+      });
   }
 
 })(jQuery);
