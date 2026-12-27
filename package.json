@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "deploy": "npm run build && ./deploy.sh _site",
+    "deploy:batch": "node scripts/deploy-batch.mjs"
   },
   "keywords": [],
   "author": "",

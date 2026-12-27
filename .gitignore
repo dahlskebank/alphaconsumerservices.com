@@ -19,9 +19,15 @@ Thumbs.db
 *.swp
 *.swo
 
-# Environment variables / secrets
+# Environment variables / secrets (.env.example is the empty template)
 .env
 .env.*
+!.env.example
+
+# Deploy lock, batch file and logs (they belong in _temp/deploy/)
+.deploy.lock
+deploy.batch
+*.log
 
 # Temp/scratch files
 _temp/
