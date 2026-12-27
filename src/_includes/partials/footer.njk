@@ -27,14 +27,18 @@
   <aside class="sidebar widget col-sm-4">
 	<h3 class="widget-title">Member login</h3>
 	<p>To log in, enter your Alpha Account Number and password and click on the log in button below.</p>
-	<form role="form" method="post" class="well well-sm" action="https://alphaconsumerservices.com/err-23">
+	{# A pretend login that always fails: /err-23 answers "403 Forbidden" with the
+	   ERR-23 page (rule in htaccess.njk).  The inputs have NO name attribute on
+	   purpose: browsers only send named fields, so a password typed here never
+	   leaves the visitor's computer.  Don't add names. #}
+	<form role="form" method="post" class="well well-sm" action="/err-23">
 	  <fieldset>
 		<div class="form-group input-group">
 		  <input class="form-control" placeholder="Alpha Account Number" required />
 		  <span class="input-group-addon"><i class="fa fa-fw fa-lg fa-at"></i></span>
 		</div>
 		<div class="form-group input-group">
-		  <input class="form-control" placeholder="Password" name="password" type="password" required />
+		  <input class="form-control" placeholder="Password" type="password" required />
 		  <span class="input-group-addon"><i class="fa fa-fw fa-lg fa-lock"></i></span>
 		</div>
 		<button type="submit" class="btn btn-info btn-block">Log in</button>
@@ -52,7 +56,7 @@
 	</ul>
   </div>
   <div class="site-info">
-	Copyright <i class="fa fa-copyright"></i> 2006—2026 <a href="/" title="{{ site.description }} v3.1.2" class="nobr">{{ site.title }}</a>. <span class="nobr">All rights reserved.</span>
+	Copyright <i class="fa fa-copyright"></i> 2006—{% year %} <a href="/" title="{{ site.description }} v3.1.2" class="nobr">{{ site.title }}</a>. <span class="nobr">All rights reserved.</span>
   </div>
 
 <div class="developer">

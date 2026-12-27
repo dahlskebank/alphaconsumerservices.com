@@ -61,6 +61,10 @@ AddDefaultCharset UTF-8
   </limit>
 </IfModule>
 
+# The member login in the footer posts here and always fails: a real
+# "403 Forbidden", shown with the ERR-23 page (403.html)
+RedirectMatch 403 ^/err-23/?$
+
 # Redirect WordPress category and tag archives to 404
 RedirectMatch 404 ^/category/?$
 RedirectMatch 404 ^/tag/?$

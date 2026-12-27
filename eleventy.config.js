@@ -74,6 +74,15 @@ module.exports = function (eleventyConfig) {
 	});
 
 	/* ----------------------------------------------------------
+	 *  SHORTCODES
+	 *  Usage in Nunjucks:  {% shortcodeName %}
+	 * ---------------------------------------------------------- */
+
+	// {% year %}  →  the current year, for the copyright line.
+	// Set when the site is BUILT, so build and deploy once each January.
+	eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+
+	/* ----------------------------------------------------------
 	 *  DIRECTORY STRUCTURE
 	 *  input:    "src"          →  source files
 	 *  output:   "_site"        →  built site (deploy this)
