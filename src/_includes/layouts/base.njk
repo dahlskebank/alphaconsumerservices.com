@@ -27,12 +27,12 @@
 <meta name="twitter:image" content="{{ ogImage or defaultOgImage }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="stylesheet" href="/assets/css/fonts.css" />
-<link rel="stylesheet" href="/assets/css/bootstrap-alpha.css" />
-<link rel="stylesheet" href="/assets/css/theme-alpha.css" />
-<link rel="stylesheet" href="/assets/css/dahlskebank.css" />
-<link rel="stylesheet" href="/assets/css/photoswipe.css" />
-<link rel="stylesheet" href="/assets/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" href="/assets/css/fonts.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/bootstrap-alpha.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/theme-alpha.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/dahlskebank.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/css/photoswipe.css?v={{ cacheBust }}" />
+<link rel="stylesheet" href="/assets/fonts/font-awesome/font-awesome.min.css?v={{ cacheBust }}" />
 <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
 <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
@@ -57,7 +57,7 @@
   gtag('js', new Date());
   gtag('config', 'G-RVLJ9H5SX1');
 </script>
-<script src="/assets/javascript/jquery.min.js"></script>
+<script src="/assets/javascript/jquery.min.js?v={{ cacheBust }}"></script>
 </head>
 
 <body class="layout-default {% block bodyClass %}{% endblock %}">
@@ -135,13 +135,13 @@
   </div>
 </div>
 
-<script src="/assets/javascript/bootstrap.min.js"></script>
-<script src="/assets/javascript/offcanvas.js"></script>
-<script src="/assets/javascript/main.js"></script>
-<script src="/assets/javascript/ajax-nav.js"></script>
+<script src="/assets/javascript/bootstrap.min.js?v={{ cacheBust }}"></script>
+<script src="/assets/javascript/offcanvas.js?v={{ cacheBust }}"></script>
+<script src="/assets/javascript/main.js?v={{ cacheBust }}"></script>
+<script src="/assets/javascript/ajax-nav.js?v={{ cacheBust }}"></script>
 <script type="module">
-  import PhotoSwipeLightbox from '/assets/javascript/photoswipe-lightbox.esm.min.js';
-  import PhotoSwipe from '/assets/javascript/photoswipe.esm.min.js';
+  import PhotoSwipeLightbox from '/assets/javascript/photoswipe-lightbox.esm.min.js?v={{ cacheBust }}';
+  import PhotoSwipe from '/assets/javascript/photoswipe.esm.min.js?v={{ cacheBust }}';
   function initLightbox() {
     const lb = new PhotoSwipeLightbox({
       gallery: '.entry-content',
