@@ -12,7 +12,7 @@ The Corporation does not distribute proprietary marketing assets or vendored typ
 
 | Path | What | How |
 |---|---|---|
-| `src/assets/video/` | Two campaign clips (~38 MB) | Restore from local backup |
+| `src/assets/video/` | One campaign clip (~19 MB) | Restore from local backup |
 | `src/assets/fonts/lora/` | Lora woff/woff2 files | `npm i @fontsource/lora`, copy `node_modules/@fontsource/lora/files/lora-latin-{400,700}-{normal,italic}.{woff,woff2}` into the folder |
 | `src/assets/fonts/oswald/` | Oswald woff/woff2 files | Same pattern with `@fontsource/oswald` |
 | `src/assets/fonts/font-awesome/` | Font Awesome 4.7 CSS + font files | Download from the [Font Awesome 4.7 archive](https://fontawesome.com/v4/get-started) |
