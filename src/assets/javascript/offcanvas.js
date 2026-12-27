@@ -163,6 +163,7 @@
     if (startEvent.isDefaultPrevented()) return
 
     this.state = 'slide-in'
+    this.closeWhenShown = false
     this.calcPlacement();
 
     var elements = this.getCanvasElements()
@@ -194,6 +195,9 @@
 
       elements.removeClass('canvas-sliding').addClass('canvas-slid')
       this.$element.trigger('shown.bs.offcanvas')
+
+      // close() was called while the menu was sliding in
+      if (this.closeWhenShown) this.hide()
     }
 
     setTimeout($.proxy(function() {
@@ -237,6 +241,18 @@
     setTimeout($.proxy(function() {
       this.slide(elements, offset, $.proxy(complete, this))
     }, this), 1)
+  }
+
+  // Added by dahl: like hide(), but also works while the menu is still sliding
+  // in — it then closes as soon as it is fully open.  This can't be built into
+  // hide() itself: autohide calls hide() for the very click that opens the menu,
+  // so the menu would close again every time.
+  OffCanvas.prototype.close = function () {
+    if (this.state === 'slide-in') {
+      this.closeWhenShown = true
+      return
+    }
+    this.hide()
   }
 
   OffCanvas.prototype.toggle = function () {

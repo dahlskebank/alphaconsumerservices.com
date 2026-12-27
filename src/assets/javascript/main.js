@@ -86,13 +86,13 @@ jQuery(document).ready(function ($) {
     // browsers the click from a tap on plain page content doesn't reach
     // document reliably.  Add an explicit tappable backdrop while the
     // menu is open — its own click handler closes the menu directly.
-    // Backdrop fades opacity 0 ↔ 1 over 0.35s to match the menu slide.
+    // Backdrop fades in and out over 0.35s to match the menu slide.
     $('#offcanvas-left')
       .on('show.bs.offcanvas', function () {
         var $bd = $('<div class="offcanvas-backdrop"></div>')
           .appendTo('body')
           .on('click', function () {
-            $('#offcanvas-left').offcanvas('hide');
+            $('#offcanvas-left').offcanvas('close');
           });
         // Force reflow before adding the .in class so the browser
         // animates the opacity change instead of jumping to the end state.

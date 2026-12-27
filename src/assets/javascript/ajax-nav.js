@@ -74,7 +74,16 @@
 			});
 	}
 
+	// Close the off-canvas menu if it is open or on its way in (does nothing
+	// when it is closed).  close() is our own addition in offcanvas.js.
+	function closeMenu() {
+		$("#offcanvas-left").offcanvas("close");
+	}
+
 	$(document).on("click", "a", function (e) {
+		// Ctrl/Cmd = new tab, Shift = new window, Alt = download: leave those to
+		// the browser.  Also skip clicks another script has already handled.
+		if (e.isDefaultPrevented() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 		if (!shouldIntercept(this)) return;
 		// Do nothing if already on this page
 		if (isSamePage(this)) {
@@ -82,14 +91,13 @@
 			return;
 		}
 		e.preventDefault();
-		// Close offcanvas if it is open
-		if ($("#offcanvas-left").hasClass("in")) {
-			$("#offcanvas-left").offcanvas("hide");
-		}
+		closeMenu();
 		navigateTo(this.href, true);
 	});
 
+	// Back/Forward button
 	window.addEventListener("popstate", function (e) {
+		closeMenu();
 		navigateTo(e.state ? e.state.url : window.location.href, false);
 	});
 
